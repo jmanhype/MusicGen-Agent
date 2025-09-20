@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "musicgen-agent": {
+      "command": "python",
+      "args": [
+        "/Users/speed/Downloads/Paper2Agent/MusicGen_Agent/src/MusicGen_Agent_mcp.py"
+      ],
+      "env": {
+        "PYTHONPATH": "/Users/speed/Downloads/Paper2Agent/MusicGen_Agent"
+      },
+      "description": "MusicGen Agent - High-quality music generation using Facebook MusicGen-Small"
+    }
+  }
+}
