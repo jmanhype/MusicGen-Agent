@@ -1,0 +1,82 @@
+[
+  {
+    "file_path": "README.md",
+    "title": "TinyMusician - Lightweight Music Generation Model",
+    "type": "documentation",
+    "quality_score": 9,
+    "include_in_tools": true,
+    "description": "Complete documentation for TinyMusician with installation instructions, usage examples, and API documentation. Contains executable code examples for music generation.",
+    "complexity": "beginner",
+    "tool_conversion_rationale": "Contains excellent API usage examples and code snippets that can be converted into interactive tools for music generation."
+  },
+  {
+    "file_path": "run_onnx.py",
+    "title": "TinyMusician ONNX Inference Pipeline",
+    "type": "script",
+    "quality_score": 10,
+    "include_in_tools": true,
+    "description": "Complete implementation of TinyMusician ONNX inference pipeline optimized for Apple Silicon. Includes tokenization, model loading, music generation, and audio processing.",
+    "complexity": "intermediate",
+    "tool_conversion_rationale": "High-quality, well-documented implementation that can be converted into a comprehensive music generation tool with minimal modifications."
+  },
+  {
+    "file_path": "download_model.py",
+    "title": "Download TinyMusician ONNX model files from HuggingFace",
+    "type": "script",
+    "quality_score": 8,
+    "include_in_tools": true,
+    "description": "Model download utility that fetches TinyMusician ONNX model files from HuggingFace hub with error handling and verification.",
+    "complexity": "beginner",
+    "tool_conversion_rationale": "Useful utility that can be converted into a model management tool for downloading and verifying TinyMusician models."
+  },
+  {
+    "file_path": "templates/AlphaPOP/score_batch.ipynb",
+    "title": "Batch variant scoring",
+    "type": "notebook",
+    "quality_score": 9,
+    "include_in_tools": true,
+    "description": "Comprehensive Jupyter notebook demonstrating batch variant scoring using AlphaGenome. Shows complete workflow from data preparation to result analysis.",
+    "complexity": "intermediate",
+    "tool_conversion_rationale": "Excellent tutorial notebook with clear workflow, comprehensive documentation, and practical genomic analysis applications."
+  },
+  {
+    "file_path": "templates/src/tools/score_batch.py",
+    "title": "Batch variant scoring using AlphaGenome for genomic variant analysis",
+    "type": "script",
+    "quality_score": 10,
+    "include_in_tools": true,
+    "description": "Production-ready MCP tool implementation for batch variant scoring. Converted from Jupyter notebook with proper error handling, file I/O, and API structure.",
+    "complexity": "advanced",
+    "tool_conversion_rationale": "Already converted to production MCP tool format. Represents best practices for tool implementation with comprehensive functionality."
+  },
+  {
+    "file_path": "templates/src/AlphaPOP_mcp.py",
+    "title": "Model Context Protocol (MCP) for AlphaPOP",
+    "type": "script",
+    "quality_score": 7,
+    "include_in_tools": true,
+    "description": "MCP server orchestration script that mounts AlphaPOP tools and provides HTTP endpoint for genomic variant analysis tools.",
+    "complexity": "beginner",
+    "tool_conversion_rationale": "Demonstrates MCP server setup and tool orchestration patterns useful for creating multi-tool services."
+  },
+  {
+    "file_path": "tools/extract_notebook_images.py",
+    "title": "Extract all images from a Jupyter notebook",
+    "type": "script",
+    "quality_score": 8,
+    "include_in_tools": true,
+    "description": "Utility script for extracting embedded images from Jupyter notebooks in multiple formats (PNG, JPEG, SVG). Useful for documentation and analysis workflows.",
+    "complexity": "intermediate",
+    "tool_conversion_rationale": "Useful utility function that can be converted into a documentation and analysis tool for notebook processing."
+  },
+  {
+    "file_path": "templates/test/code/score_batch_test.py",
+    "title": "Tests for score_batch.py that reproduce the tutorial exactly",
+    "type": "script",
+    "quality_score": 9,
+    "include_in_tools": true,
+    "description": "Comprehensive test suite for the score_batch tutorial implementation. Includes fixtures, validation, and exact tutorial reproduction verification.",
+    "complexity": "advanced",
+    "tool_conversion_rationale": "Excellent example of testing best practices and tutorial validation that can be converted into testing and validation tools."
+  }
+]

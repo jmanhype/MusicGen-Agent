@@ -1,0 +1,75 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual Environment
+venv/
+ENV/
+env/
+*-env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# Audio files (generated)
+*.wav
+*.mp3
+*.flac
+*.ogg
+*.m4a
+
+# Model files (large)
+*.onnx
+*.pt
+*.pth
+*.bin
+*.safetensors
+old_tinymusician_assets/
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+*.log
+
+# Environment variables
+.env
+.env.local
+
+# Cache
+.cache/
+*.cache
+
+# HuggingFace cache
+~/.cache/huggingface/
+
+# Output directories
+outputs/
+generated/
+results/
