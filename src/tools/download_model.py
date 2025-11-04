@@ -66,9 +66,17 @@ except ImportError:
 # MCP server instance
 download_model_mcp = FastMCP(name="download_model")
 
-def _mock_download_file(filename, assets_dir):
-    """Create mock model files for demonstration"""
+def _mock_download_file(filename: str, assets_dir: str) -> str:
+    """
+    Create mock model files for demonstration.
 
+    Args:
+        filename: Name of the file to create
+        assets_dir: Directory where the file should be created
+
+    Returns:
+        Path to the created mock file
+    """
     file_path = os.path.join(assets_dir, filename)
 
     # Create mock content based on file type
@@ -96,8 +104,13 @@ def _mock_download_file(filename, assets_dir):
 
     return file_path
 
-def _install_huggingface_hub():
-    """Attempt to install huggingface_hub if not available"""
+def _install_huggingface_hub() -> bool:
+    """
+    Attempt to install huggingface_hub if not available.
+
+    Returns:
+        True if installation succeeded, False otherwise
+    """
     try:
         subprocess.check_call([sys.executable, "-m", "pip", "install", "huggingface_hub"])
         global hf_hub_download, snapshot_download, HF_HUB_AVAILABLE
