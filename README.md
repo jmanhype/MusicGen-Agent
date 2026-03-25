@@ -1,105 +1,102 @@
-# MusicGen Agent - High-Quality Music Generation with MCP
+# MusicGen-Agent
 
-MusicGen Agent provides state-of-the-art music generation using Facebook's MusicGen-Small model, optimized for Apple Silicon with Metal Performance Shaders acceleration.
+Text-to-music generation using Facebook MusicGen-Small (300M parameters), wrapped in a FastMCP server so it can be called as a tool from MCP-compatible clients.
 
-## Features
+Tested on Apple Silicon with MPS acceleration. Should work on CUDA, but MPS is the primary target.
 
-- **2.15B parameters** - Facebook's MusicGen-Small for high-quality generation
-- **MPS optimized** - Leverages Apple Silicon GPU acceleration
-- **Transformers library** - Easy integration with HuggingFace ecosystem
-- **High fidelity** - Significantly better audio quality than distilled models
-- **Multiple styles** - Supports various musical genres and instruments
-- **MCP integration** - Model Context Protocol server for easy tool access
+## Status
 
-## Model Architecture
+Functional but rough. The MCP server mounts 8 sub-servers, most of which are unrelated to music generation (AlphaPOP genomics tools, notebook image extraction). Those were pulled in during automated pipeline runs and are not relevant to the core use case.
 
-- **Base Model**: Facebook MusicGen-Small (2.15B parameters)
-- **Text Encoder**: T5 transformer for prompt understanding
-- **Audio Codec**: Encodec at 32kHz for high-quality audio
-- **Generation**: Autoregressive with guidance scale for prompt adherence
+## What it does
+
+1. Downloads `facebook/musicgen-small` from HuggingFace on first run (~1.2 GB).
+2. Accepts a text prompt (e.g., "80s pop track with bassy drums and synth").
+3. Generates audio using the MusicGen autoregressive decoder + Encodec at 32 kHz.
+4. Saves the result as a WAV file.
+
+## Performance
+
+| Metric | Value |
+|---|---|
+| Model | facebook/musicgen-small, 300M params |
+| Audio codec | Encodec, 32 kHz |
+| Generation speed (M2 Pro, MPS) | ~2-3 s per second of audio |
+| Memory during generation | ~4-6 GB |
+| Output format | WAV, 32 kHz, 16-bit |
 
 ## Requirements
 
-- Apple M1/M2/M3 Mac with 16GB+ RAM (32GB recommended for best performance)
-- Python 3.8+
-- PyTorch with MPS support
-- Transformers library
+| Requirement | Notes |
+|---|---|
+| Python | 3.8+ |
+| PyTorch | With MPS support (macOS 12.3+) or CUDA |
+| RAM | 16 GB minimum, 32 GB recommended |
+| Disk | ~1.2 GB for model weights |
 
-## Installation
+## Install
 
 ```bash
 pip install -r requirements.txt
 ```
 
-## Model Setup
-
-The model will automatically download from HuggingFace on first use:
-```python
-from transformers import AutoProcessor, MusicgenForConditionalGeneration
-
-processor = AutoProcessor.from_pretrained("facebook/musicgen-small")
-model = MusicgenForConditionalGeneration.from_pretrained("facebook/musicgen-small")
-```
+Key dependencies: `transformers`, `torch`, `torchaudio`, `fastmcp`, `soundfile`, `librosa`.
 
 ## Usage
 
-### Basic Generation
+### Direct Python
 
 ```python
 from src.tools.run_onnx import MusicGenSmall
 
-# Initialize model
 model = MusicGenSmall()
-
-# Generate music
 audio = model.generate_music("Upbeat electronic dance music", duration=5.0)
-
-# Save audio
 model.save_audio(audio, "output.wav")
 ```
 
-### MCP Server Usage
+### MCP server
 
-Start the MCP server:
 ```bash
 python src/MusicGen_Agent_mcp.py
 ```
 
-Then use the MCP tools:
-- `initialize_musicgen` - Initialize the model
-- `generate_music_from_prompt` - Generate music from text
-- `save_generated_audio` - Save audio to file
+Relevant MCP tools: `initialize_musicgen`, `generate_music_from_prompt`, `save_generated_audio`.
 
-## Examples
+The other mounted tools (`alphapop_mcp`, `score_batch`, `score_batch_test`, `score_batch_tool`, `extract_notebook_images`) are leftovers from an automated pipeline and are not part of the music generation workflow.
 
-```python
-# Various music styles
-prompts = [
-    "80s pop track with bassy drums and synth",
-    "Classical piano sonata in minor key",
-    "Smooth jazz with saxophone and drums",
-    "Epic orchestral music for movie trailer"
-]
+## Project structure
 
-for prompt in prompts:
-    audio = model.generate_music(prompt, duration=8.0)
-    model.save_audio(audio, f"{prompt[:20]}.wav")
+```
+src/
+  MusicGen_Agent_mcp.py   FastMCP server (entry point)
+  tools/
+    run_onnx.py           Core music generation logic
+    download_model.py     Model download + verification
+    readme.py             MCP tool wrappers for generation
+    alphapop_mcp.py       Unrelated (genomics)
+    score_batch*.py       Unrelated (genomics)
+    extract_notebook_images.py  Utility
+notebooks/                Jupyter notebooks from automated runs
+assets/                   Tokenizer configs, generation configs
 ```
 
-## Performance
+## Model comparison
 
-- **Generation Speed**: ~2-3 seconds per second of audio on M2 Pro
-- **Memory Usage**: ~4-6GB during generation
-- **Audio Quality**: 32kHz sample rate, 16-bit depth
-- **MPS Acceleration**: 3-5x faster than CPU
+| Model | Parameters | Relative quality | Speed (MPS) | Memory |
+|---|---|---|---|---|
+| MusicGen-Small | 300M | Baseline | Fast | ~6 GB |
+| MusicGen-Medium | 1.5B | Better | Slower | ~10 GB |
+| MusicGen-Large | 3.3B | Best | Slowest | ~16 GB |
 
-## Model Comparison
+This repo uses MusicGen-Small. Swapping to medium or large requires only changing the model name in the code and having enough memory.
 
-| Model | Parameters | Quality | Speed | Memory |
-|-------|------------|---------|-------|--------|
-| MusicGen-Small | 2.15B | High | Fast w/ MPS | 6GB |
-| TinyMusician | 1.2B | Medium | Faster | 3GB |
-| MusicGen-Large | 3.3B | Highest | Slower | 10GB |
+## Limitations
+
+- The MCP server bundles unrelated genomics tools that should be factored out.
+- No streaming generation; the full clip must finish before output is available.
+- No ONNX runtime path despite the file name `run_onnx.py` (it uses standard PyTorch).
+- No automated tests.
+- Duration is capped by available memory.
 
 ## Citation
 
@@ -114,4 +111,4 @@ for prompt in prompts:
 
 ## License
 
-This project uses Facebook's MusicGen-Small model. Please refer to the original model's license for usage terms.
+Uses Facebook MusicGen-Small model weights. See the [model card](https://huggingface.co/facebook/musicgen-small) for license terms.
