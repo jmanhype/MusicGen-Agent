@@ -1,7 +1,18 @@
 """
-Model Context Protocol (MCP) for MusicGen_Agent
+Model Context Protocol (MCP) for MusicGen_Agent.
 
-MusicGen Agent provides high-quality music generation using Facebook's MusicGen-Small model with Apple Silicon optimization. The project showcases state-of-the-art music generation with Metal Performance Shaders acceleration and comprehensive testing frameworks for music AI applications.
+MusicGen Agent provides high-quality music generation using Facebook's MusicGen-Small model
+with Apple Silicon optimization. The project showcases state-of-the-art music generation
+with Metal Performance Shaders acceleration and comprehensive testing frameworks for music
+AI applications.
+
+Key Features:
+- Facebook MusicGen-Small (2.15B parameters) for high-quality audio
+- MPS (Metal Performance Shaders) optimization for Apple Silicon
+- Transformers library integration with HuggingFace ecosystem
+- 32kHz sample rate with 16-bit depth
+- Real-time and batch music generation
+- Multiple musical styles and genres support
 
 This MCP Server contains tools extracted from the following tutorial files:
 1. alphapop_mcp

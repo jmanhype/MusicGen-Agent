@@ -48,13 +48,13 @@ _model_instance = None
 class MusicGenSmall:
     """MusicGen-Small model wrapper for high-quality music generation"""
 
-    def __init__(self):
+    def __init__(self) -> None:
         self.processor = None
         self.model = None
         self.device = None
         self.setup_model()
 
-    def setup_model(self):
+    def setup_model(self) -> None:
         """Initialize MusicGen-Small model and processor"""
         print(f"Loading {MODEL_NAME}...")
 
@@ -68,7 +68,7 @@ class MusicGenSmall:
 
         print(f"Model loaded on device: {self.device}")
 
-    def generate_music(self, prompt, duration=DEFAULT_DURATION):
+    def generate_music(self, prompt: str, duration: float = DEFAULT_DURATION) -> np.ndarray:
         """Generate music from text prompt using MusicGen-Small"""
         print(f"Generating music for prompt: {prompt}")
         start_time = time.time()
@@ -108,7 +108,7 @@ class MusicGenSmall:
 
         return audio_values
 
-    def save_audio(self, audio_array, filename="output.wav"):
+    def save_audio(self, audio_array: np.ndarray, filename: str = "output.wav") -> str:
         """Save audio to file"""
         scipy.io.wavfile.write(filename, SAMPLE_RATE, audio_array)
         print(f"Audio saved to {filename}")

@@ -47,6 +47,39 @@ Key dependencies: `transformers`, `torch`, `torchaudio`, `fastmcp`, `soundfile`,
 ### Direct Python
 
 ```python
+from transformers import AutoProcessor, MusicgenForConditionalGeneration
+import torch
+import numpy as np
+import scipy.io.wavfile
+
+# Initialize model
+processor = AutoProcessor.from_pretrained("facebook/musicgen-small")
+model = MusicgenForConditionalGeneration.from_pretrained("facebook/musicgen-small")
+
+# Use MPS if available (Apple Silicon)
+device = "mps" if torch.backends.mps.is_available() else "cpu"
+model = model.to(device)
+
+# Generate music
+prompt = "Upbeat electronic dance music"
+inputs = processor(text=[prompt], padding=True, return_tensors="pt").to(device)
+
+with torch.no_grad():
+    audio_values = model.generate(**inputs, max_new_tokens=250, do_sample=True, guidance_scale=3.0)
+
+# Convert to numpy and normalize
+audio = audio_values.cpu().numpy()[0, 0]
+audio = audio / np.abs(audio).max() * 0.95
+
+# Save audio
+scipy.io.wavfile.write("output.wav", 32000, audio)
+```
+
+### MCP Tool Usage
+
+You can also use the MCP tools for simpler integration:
+
+```python
 from src.tools.run_onnx import MusicGenSmall
 
 model = MusicGenSmall()

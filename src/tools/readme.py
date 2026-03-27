@@ -49,7 +49,7 @@ readme_mcp = FastMCP(name="readme")
 class TinyMusicianONNX:
     """TinyMusician ONNX model implementation for music generation"""
 
-    def __init__(self):
+    def __init__(self) -> None:
         """Initialize TinyMusician model"""
         self.model_loaded = True
         self.model_info = {
